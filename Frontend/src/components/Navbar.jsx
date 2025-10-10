@@ -1,32 +1,33 @@
 import React, { useEffect, useState } from "react";
 import Login from "./Login";
-import { Link } from "react-router-dom";
+import Logout from "./Logout";
+import { useAuth } from "../context/AuthProvider";
 
 const Navbar = () => {
+  const [authuser, setAuthuser] = useAuth();
 
-  const [sticky, setSticky] = useState(false)
- 
+  const [sticky, setSticky] = useState(false);
+
   useEffect(() => {
-  const handleScroll = () => {
-    if (window.scrollY > 0) {
-      setSticky(true);
-    } else {
-      setSticky(false);
-    }
-  };
+    const handleScroll = () => {
+      if (window.scrollY > 0) {
+        setSticky(true);
+      } else {
+        setSticky(false);
+      }
+    };
 
-  window.addEventListener("scroll", handleScroll);
-  return () => {
-    window.removeEventListener("scroll", handleScroll);
-  };
-}, []);
-
+    window.addEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   return (
-    <div className={`max-w-screen-2xl container mx-auto md:px-20 fixed top-0 left-0 right-0 transition-all duration-300 ease-in-out  z-50
-  ${sticky ? "bg-pink-100 shadow-md" : ""}`}>
-
-
+    <div
+      className={`max-w-screen-2xl container mx-auto md:px-20 fixed top-0 left-0 right-0 transition-all duration-300 ease-in-out  z-50
+  ${sticky ? "bg-pink-100 shadow-md" : ""}`}
+    >
       <div className="navbar ">
         <div className="navbar-start">
           <div className="dropdown">
@@ -52,36 +53,36 @@ const Navbar = () => {
               className="menu menu-md dropdown-content rounded-box z-1 mt-3 w-52 bg-pink-200 p-2 shadow"
             >
               <li>
-                <a  href="/">Home</a>
+                <a href="/">Home</a>
               </li>
               <li>
                 <a href="/about">About Us</a>
               </li>
-              <li >
+              <li>
                 <a href="/course">Courses</a>
               </li>
-         
+
               <li>
                 <a href="/contact">Contact Us</a>
               </li>
             </ul>
           </div>
-          <a className="text-md md:text-2xl font-bold">Book-Store</a>
+          <a href="/" className="text-md md:text-2xl font-bold">Book-Store</a>
         </div>
         <div className="navbar-end space-x-5">
           <div className="navbar-center hidden lg:flex">
             <ul className="menu menu-horizontal px-1">
               <li>
-                <a  href="/">Home</a>
+                <a href="/">Home</a>
               </li>
-            
+
               <li>
                 <a href="/about">About Us</a>
               </li>
-              <li >
+              <li>
                 <a href="/course">Courses</a>
               </li>
-    
+
               <li>
                 <a href="/contact">Contact Us</a>
               </li>
@@ -108,14 +109,20 @@ const Navbar = () => {
               <input type="search" required placeholder="Search" />
             </label>
           </div>
-         
-          <div >
-            <a className="bg-black cursor-pointer text-white md:py-3 px-4 py-2 rounded-md hover:bg-slate-800 duration:300"
-              onClick={()=>document.getElementById("my_modall").showModal()}>
-              Login
-            </a>
-            <Login/>
-          </div>
+
+          {authuser ? (
+            <Logout />
+          ) : (
+            <div>
+              <a
+                className="bg-black cursor-pointer text-white md:py-3 px-4 py-2 rounded-md hover:bg-slate-800 duration:300"
+                onClick={() => document.getElementById("my_modall").showModal()}
+              >
+                Login
+              </a>
+              <Login />
+            </div>
+          )}
         </div>
       </div>
     </div>

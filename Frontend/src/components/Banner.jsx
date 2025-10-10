@@ -37,7 +37,7 @@ const Banner = () => {
           <input type="email" placeholder="mail@site.com" required />
         </label>
         </div>
-        <button className="btn btn-secondary mt-5">Read More</button>
+        <button className="btn btn-secondary mt-5 hover:bg-slate-700 hover:border-slate-700 ">Read More</button>
 
         <div className="validator-hint hidden">Enter valid email address</div>
       </div>
